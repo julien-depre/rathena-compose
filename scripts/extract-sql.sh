@@ -13,7 +13,8 @@ find ./sql-init/ -mindepth 1 -delete
 
 # Create a temporary container to extract SQL files
 echo "[SQL Extract] Creating temporary container..."
-CONTAINER_ID=$(docker create ghcr.io/julien-depre/rathena-docker:all-latest)
+RATHENA_SQL_IMAGE="${RATHENA_SQL_IMAGE:-ghcr.io/julien-depre/rathena-docker:all-latest}"
+CONTAINER_ID=$(docker create "$RATHENA_SQL_IMAGE")
 
 # Define the exact files needed in execution order
 declare -a SQL_FILES=(

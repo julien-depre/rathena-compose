@@ -1,0 +1,4 @@
+services:
+  fluxcp:
+    image: fluxcp:local
+    pull_policy: never

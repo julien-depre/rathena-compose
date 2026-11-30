@@ -1,0 +1,23 @@
+services:
+  fluxcp:
+    image: ghcr.io/julien-depre/fluxcp:latest
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${DOMAIN}
+      - INSTALLER_PASSWORD=${INSTALLER_PASSWORD}
+      - RO_SERVER_NAME=${RO_SERVER_NAME}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      login-server:
+        condition: service_started
+      char-server:
+        condition: service_started
+      map-server:
+        condition: service_started
+    labels:
+      traefik.enable: 'true'
+      traefik.http.routers.fluxcp.entrypoints: websecure
+      traefik.http.routers.fluxcp.rule: Host(`${DOMAIN}`)
+      traefik.http.routers.fluxcp.middlewares: iphome
+      traefik.http.services.fluxcp.loadbalancer.server.port: 80

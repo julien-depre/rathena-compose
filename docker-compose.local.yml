@@ -1,0 +1,16 @@
+services:
+  login-server:
+    image: rathena:login-server
+    pull_policy: never
+
+  char-server:
+    image: rathena:char-server
+    pull_policy: never
+
+  map-server:
+    image: rathena:map-server
+    pull_policy: never
+
+  web-server:
+    image: rathena:web-server
+    pull_policy: never
