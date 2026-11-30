@@ -2,15 +2,23 @@ services:
   login-server:
     image: rathena:login-server
     pull_policy: never
+    ports:
+      - "6900:6900"
 
   char-server:
     image: rathena:char-server
     pull_policy: never
+    ports:
+      - "6121:6121"
 
   map-server:
     image: rathena:map-server
     pull_policy: never
+    ports:
+      - "5121:5121"
 
   web-server:
     image: rathena:web-server
     pull_policy: never
+    ports:
+      - "8888:8888"

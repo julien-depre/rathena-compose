@@ -1,5 +1,6 @@
 services:
   login-server:
+    ports: !reset []
     labels:
       traefik.enable: 'true'
       traefik.tcp.routers.login.rule: "HostSNI(`*`)"
@@ -7,6 +8,7 @@ services:
       traefik.tcp.services.login.loadbalancer.server.port: 6900
 
   char-server:
+    ports: !reset []
     labels:
       traefik.enable: 'true'
       traefik.tcp.routers.char.rule: "HostSNI(`*`)"
@@ -14,6 +16,7 @@ services:
       traefik.tcp.services.char.loadbalancer.server.port: 6121
 
   map-server:
+    ports: !reset []
     labels:
       traefik.enable: 'true'
       traefik.tcp.routers.map.rule: "HostSNI(`*`)"
@@ -21,6 +24,7 @@ services:
       traefik.tcp.services.map.loadbalancer.server.port: 5121
 
   web-server:
+    ports: !reset []
     labels:
       traefik.enable: 'true'
       traefik.tcp.routers.gamecp.rule: "HostSNI(`*`)"
